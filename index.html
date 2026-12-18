@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAZARO — Better Choices. Everyday.</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       Design Tokens & CSS Custom Properties
+       ========================================= */
+    :root {
+      --navy: #0f243e;
+      --navy-deep: #091320;
+      --navy-divider: rgba(255, 255, 255, 0.14);
+      --gold: #e3c279;
+      --gold-hover: #d4b062;
+      --cream: #faf8f3;
+      --white: #ffffff;
+      --card-border: #e8e4da;
+      --badge-bg: #143f3a;
+      --badge-text: #2fb074;
+      --text-dark: #0f243e;
+      --text-muted: #5d6774;
+      --hero-subtext: rgba(255, 255, 255, 0.84);
+      --danger: #b42318;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+      --shadow-frame: 0 24px 64px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 4px 16px rgba(15, 36, 62, 0.05);
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================
+       Reset & Base Styles
+       ========================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--text-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Desktop framing wrapper */
+    .page-shell {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--cream);
+      min-height: 100vh;
+      overflow-x: clip;
+      position: relative;
+      box-shadow: var(--shadow-frame);
+    }
+
+    @media (min-width: 740px) {
+      body {
+        padding: 20px 16px;
+      }
+      .page-shell {
+        border-radius: 26px;
+        overflow: hidden;
+      }
+    }
+
+    /* =========================================
+       1. Sticky Navigation Bar
+       ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(15, 36, 62, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--navy-divider);
+      padding: 16px 20px;
+    }
+
+    @media (min-width: 560px) {
+      .site-header {
+        padding: 18px 28px;
+      }
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    @media (min-width: 560px) {
+      .brand-wordmark {
+        font-size: 1.6rem;
+      }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .nav-right {
+        gap: 24px;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .nav-links {
+        gap: 22px;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color var(--transition);
+      padding: 4px 2px;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--gold);
+      outline: none;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: var(--white);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .cart-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--gold);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 2px solid var(--navy);
+    }
+
+    .cart-badge.visible {
+      display: inline-flex;
+    }
+
+    /* =========================================
+       2. Hero Section
+       ========================================= */
+    .hero {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 28px 20px 32px;
+    }
+
+    @media (min-width: 560px) {
+      .hero {
+        padding: 36px 28px 40px;
+      }
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .hero-headline {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(2.15rem, 8.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .hero-highlight {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(1.95rem, 7.2vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-subcopy {
+      font-size: 1rem;
+      color: var(--hero-subtext);
+      max-width: 440px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-bottom: 26px;
+    }
+
+    .cta-primary:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(227, 194, 121, 0.25);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Hero feature image card */
+    .hero-media-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      background-color: #f3f4f6;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-media-card img,
+    .hero-media-card svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-media-pill {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(107, 114, 128, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* =========================================
+       3. Collection Section (#shop)
+       ========================================= */
+    .collection-section {
+      background-color: var(--cream);
+      padding: 36px 20px 28px;
+    }
+
+    @media (min-width: 560px) {
+      .collection-section {
+        padding: 46px 28px 34px;
+      }
+    }
+
+    .section-heading {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(1.65rem, 5.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    /* Always 2 columns even on mobile (360px+) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .product-grid {
+        gap: 20px;
+      }
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover .product-img-wrap {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 36, 62, 0.09);
+      border-color: #d6d0c2;
+    }
+
+    .product-img-wrap img,
+    .product-img-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 560px) {
+      .product-title {
+        font-size: 1.15rem;
+      }
+    }
+
+    .product-price {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-outline-navy {
+      width: 100%;
+      padding: 11px 10px;
+      background-color: var(--white);
+      border: 1.5px solid var(--navy);
+      border-radius: var(--radius-sm);
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color var(--transition), color var(--transition), transform var(--transition);
+      margin-top: auto;
+    }
+
+    @media (min-width: 560px) {
+      .btn-outline-navy {
+        font-size: 0.84rem;
+        padding: 12px 14px;
+      }
+    }
+
+    .btn-outline-navy:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-outline-navy:active {
+      transform: scale(0.98);
+    }
+
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background-color: #e4dfd3;
+      margin: 0 20px;
+    }
+
+    @media (min-width: 560px) {
+      .section-divider {
+        margin: 0 28px;
+      }
+    }
+
+    /* =========================================
+       4. Trust / Value Proposition Section
+       ========================================= */
+    .trust-section {
+      background-color: var(--cream);
+      padding: 28px 20px 30px;
+    }
+
+    @media (min-width: 560px) {
+      .trust-section {
+        padding: 36px 28px 36px;
+      }
+    }
+
+    .trust-heading {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trust-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--navy);
+    }
+
+    .trust-label {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    @media (min-width: 560px) {
+      .trust-label {
+        font-size: 0.94rem;
+      }
+    }
+
+    /* =========================================
+       5. Footer CTA Banner
+       ========================================= */
+    .footer-wrapper {
+      background-color: var(--cream);
+      padding: 0 18px 26px;
+    }
+
+    @media (min-width: 560px) {
+      .footer-wrapper {
+        padding: 0 28px 34px;
+      }
+    }
+
+    .footer-banner {
+      background-color: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    @media (min-width: 560px) {
+      .footer-banner {
+        padding: 40px 32px;
+      }
+    }
+
+    .footer-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .footer-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .footer-tagline {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* =========================================
+       Modals & Slide-Over Cart Drawer
+       ========================================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 19, 32, 0.62);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Centered Modal (Product Detail & About) */
+    .modal-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: calc(100% - 32px);
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--cream);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-dialog.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .modal-header-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .icon-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .icon-close:hover {
+      background-color: #ece8de;
+      color: var(--navy);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .modal-img-box svg,
+    .modal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-product-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .modal-product-name {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .modal-product-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .spec-list li {
+      font-size: 0.87rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--badge-text);
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--white);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      height: 46px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 100%;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: background-color var(--transition);
+    }
+
+    .qty-btn:hover {
+      background-color: #f0ece2;
+    }
+
+    .qty-value {
+      min-width: 30px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .btn-gold {
+      flex: 1;
+      height: 46px;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* Slide-over Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100%, 400px);
+      height: 100vh;
+      background-color: var(--cream);
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+    }
+
+    .cart-empty svg {
+      margin: 0 auto 12px;
+      opacity: 0.45;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .cart-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #f9f8f4;
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .cart-thumb svg,
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cart-item-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cart-remove {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      transition: color var(--transition);
+    }
+
+    .cart-remove:hover {
+      color: var(--danger);
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      height: 28px;
+    }
+
+    .mini-qty button {
+      width: 26px;
+      height: 100%;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .mini-qty span {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cart-item-price {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--card-border);
+      background-color: var(--white);
+      padding: 16px 20px 20px;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .subtotal-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .subtotal-amount {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Demo Checkout Form */
+    .checkout-form {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      background-color: var(--white);
+      color: var(--text-dark);
+      transition: border-color var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .form-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .order-confirm {
+      text-align: center;
+      padding: 28px 14px;
+    }
+
+    .order-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .order-confirm h3 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .order-confirm p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* About Modal content */
+    .about-pillars {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .about-pillar {
+      padding: 12px 14px;
+      background-color: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .about-pillar strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .about-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background-color: #f1ede2;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="top">
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="site-header" role="banner">
+      <nav class="nav-inner" aria-label="Primary Navigation">
+        <a href="#top" class="brand-wordmark" aria-label="BAZARO Home">BAZARO</a>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#top" class="nav-link">Home</a>
+            <a href="#shop" class="nav-link">Shop</a>
+            <button type="button" class="nav-link" id="openAboutBtn">About</button>
+          </div>
+
+          <button
+            type="button"
+            class="cart-btn"
+            id="openCartBtn"
+            aria-label="Open shopping cart"
+            aria-haspopup="dialog"
+          >
+            <!-- Minimalist white outline shopping bag icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 7h12l1.2 12a2 2 0 0 1-2 2.2H6.8a2 2 0 0 1-2-2.2L6 7z" />
+              <path d="M9 7V5.5a3 3 0 0 1 6 0V7" />
+            </svg>
+            <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <span class="eyebrow-badge">INTRODUCING BAZARO</span>
+        <h1 class="hero-headline" id="hero-heading">Better Choices.</h1>
+        <p class="hero-highlight">Everyday.</p>
+        <p class="hero-subcopy">Discover thoughtfully selected products for your everyday life.</p>
+
+        <a href="#shop" class="cta-primary">
+          <span>EXPLORE COLLECTION</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+
+        <!-- Hero Feature Image Card (populated by JS with easy imageUrl fallback) -->
+        <div class="hero-media-card" id="heroMediaCard" aria-label="Featured Halfday travel tech pouch and smartphone">
+          <span class="hero-media-pill">halfdaytravel</span>
+        </div>
+      </section>
+
+      <!-- 3. Collection Section -->
+      <section class="collection-section" id="shop" aria-labelledby="collection-heading">
+        <h2 class="section-heading" id="collection-heading">Our First Collection</h2>
+        <p class="section-subtitle">Two essentials. One better everyday experience.</p>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered dynamically from PRODUCTS array -->
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- 4. Trust / Value Proposition Section -->
+      <section class="trust-section" aria-labelledby="trust-heading">
+        <h2 class="trust-heading" id="trust-heading">Why BAZARO?</h2>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5 5 5.5v6c0 4.8 3.2 8.7 7 10 3.8-1.3 7-5.2 7-10v-6l-7-3z" />
+              <path d="m9 12.2 2 2 4-4.2" />
+            </svg>
+            <span class="trust-label">Quality First</span>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="6" width="12" height="10" rx="1.5" />
+              <path d="M14 9h4l3 3.5V16h-7V9z" />
+              <circle cx="6.5" cy="17.5" r="2" />
+              <circle cx="17.5" cy="17.5" r="2" />
+            </svg>
+            <span class="trust-label">Reliable Delivery</span>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+              <rect x="3" y="12.5" width="3.5" height="5.5" rx="1.2" />
+              <rect x="17.5" y="12.5" width="3.5" height="5.5" rx="1.2" />
+              <path d="M19 18a3 3 0 0 1-3 2.5h-2.5" />
+              <circle cx="12.2" cy="20.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="trust-label">Customer Care</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Footer CTA Banner -->
+    <footer class="footer-wrapper">
+      <div class="footer-banner">
+        <h2 class="footer-title">Shopping made simple.</h2>
+        <p class="footer-subtitle">Your everyday destination starts here.</p>
+        <p class="footer-tagline">BAZARO — EVERYTHING, EVERYDAY.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shared Modal/Drawer Backdrop -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-dialog" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-header">
+      <span class="modal-header-title">Product Details</span>
+      <button type="button" class="icon-close" data-close="productModal" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body" id="productModalBody">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div class="modal-dialog" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-header">
+      <span class="modal-header-title" id="aboutModalTitle">About BAZARO</span>
+      <button type="button" class="icon-close" data-close="aboutModal" aria-label="Close about dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" style="color: var(--text-dark); font-size: 0.96rem;">
+        Thoughtfully selected everyday essentials — built around <strong>Quality First</strong>, <strong>Reliable Delivery</strong>, and <strong>Customer Care</strong>.
+      </p>
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <strong>Quality First</strong>
+          Every item in our collection is vetted for durable materials and clean design.
+        </div>
+        <div class="about-pillar">
+          <strong>Reliable Delivery</strong>
+          Fast, trackable nationwide delivery with careful protective packaging.
+        </div>
+        <div class="about-pillar">
+          <strong>Customer Care</strong>
+          Friendly support whenever you have a question about an order or product.
+        </div>
+      </div>
+      <div class="about-note">
+        <strong>Contact / Support (Placeholder):</strong> support@bazaro.example · Available Sat–Thu, 10:00 AM – 8:00 PM
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="modal-header">
+      <span class="modal-header-title" id="cartDrawerTitle">Your Bag</span>
+      <button type="button" class="icon-close" data-close="cartDrawer" aria-label="Close shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- Rendered dynamically -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <!-- Rendered dynamically -->
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================
+       Easy-to-Edit Store Configuration
+       Replace any `imageUrl` with a real photo URL
+       to override the built-in studio SVG art.
+       ========================================= */
+    const HERO_CONFIG = {
+      imageUrl: "", // e.g. "https://example.com/halfday-hero.jpg"
+      pillLabel: "halfdaytravel",
+      alt: "Structured dark navy Halfday travel tech pouch with smartphone"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "product-one",
+        name: "Product One",
+        price: 899,
+        currency: "৳",
+        imageUrl: "", // Drop in a real image URL anytime
+        description:
+          "A slim, foldable magnetic phone stand crafted in a soft matte cream finish. Angles effortlessly for desk calls, bedside viewing, or travel.",
+        specs: [
+          "Fold-flat pocket-friendly hinge design",
+          "Strong magnetic alignment ring",
+          "Weighted anti-slip base for stable viewing"
+        ],
+        svgKey: "stand"
+      },
+      {
+        id: "product-two",
+        name: "Product Two",
+        price: 1190,
+        currency: "৳",
+        imageUrl: "", // Drop in a real image URL anytime
+        description:
+          "A structured 3-piece organizer case set in warm taupe. Built to keep daily essentials, cables, or cosmetics neatly stacked at home or on the go.",
+        specs: [
+          "Includes small, medium, and large cases",
+          "Smooth twin silver zipper pulls",
+          "Water-resistant wipe-clean exterior"
+        ],
+        svgKey: "organizers"
+      }
+    ];
+
+    /* =========================================
+       Studio Inline SVG Illustrations
+       ========================================= */
+    function getHeroSVG() {
+      return `
+      <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${HERO_CONFIG.alt}">
+        <defs>
+          <linearGradient id="bgStudio" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7f8fa"/>
+            <stop offset="100%" stop-color="#eaedf1"/>
+          </linearGradient>
+          <linearGradient id="pouchBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#314155"/>
+            <stop offset="55%" stop-color="#223144"/>
+            <stop offset="100%" stop-color="#182433"/>
+          </linearGradient>
+          <linearGradient id="pouchTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c4d63"/>
+            <stop offset="100%" stop-color="#253447"/>
+          </linearGradient>
+          <linearGradient id="phoneGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2d333b"/>
+            <stop offset="40%" stop-color="#0d1117"/>
+            <stop offset="100%" stop-color="#1c222a"/>
+          </linearGradient>
+          <linearGradient id="titaniumRim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8b929a"/>
+            <stop offset="50%" stop-color="#d0d4d8"/>
+            <stop offset="100%" stop-color="#6b727a"/>
+          </linearGradient>
+          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+            <feOffset dx="0" dy="16" result="offsetblur"/>
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.24"/>
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="itemShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+            <feOffset dx="-6" dy="10"/>
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.32"/>
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Studio background -->
+        <rect width="640" height="420" fill="url(#bgStudio)"/>
+        <ellipse cx="265" cy="348" rx="210" ry="26" fill="#0f172a" opacity="0.1"/>
+        <ellipse cx="470" cy="382" rx="155" ry="22" fill="#0f172a" opacity="0.12"/>
+
+        <!-- Main Upright Halfday Travel Pouch -->
+        <g filter="url(#softShadow)">
+          <!-- Zipper pulls at top -->
+          <path d="M238 92 C230 70, 212 66, 200 72" fill="none" stroke="#151921" stroke-width="5" stroke-linecap="round"/>
+          <path d="M262 90 C272 68, 290 66, 300 74" fill="none" stroke="#151921" stroke-width="5" stroke-linecap="round"/>
+          <rect x="234" y="84" width="14" height="10" rx="3" fill="#2a303a"/>
+          <rect x="252" y="84" width="14" height="10" rx="3" fill="#2a303a"/>
+
+          <!-- Pouch outer shell -->
+          <rect x="78" y="92" width="332" height="236" rx="44" fill="url(#pouchBody)"/>
+          <!-- Top seam band -->
+          <path d="M122 92 h244 a44 44 0 0 1 44 44 v26 H78 v-26 a44 44 0 0 1 44 -44 z" fill="url(#pouchTop)" opacity="0.8"/>
+          <!-- Zipper track -->
+          <path d="M84 148 Q244 128 404 148" fill="none" stroke="#111923" stroke-width="4.5" stroke-dasharray="6 3"/>
+          <!-- Front slip pocket stitching -->
+          <path d="M98 186 Q244 176 390 186" fill="none" stroke="#3f526b" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <rect x="92" y="182" width="304" height="128" rx="28" fill="#1e2c3e" opacity="0.45"/>
+
+          <!-- Subtle woven fabric lines -->
+          <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+            <line x1="94" y1="210" x2="394" y2="210"/>
+            <line x1="94" y1="230" x2="394" y2="230"/>
+            <line x1="94" y1="250" x2="394" y2="250"/>
+            <line x1="94" y1="270" x2="394" y2="270"/>
+            <line x1="94" y1="290" x2="394" y2="290"/>
+          </g>
+
+          <!-- Front dark woven "Halfday" patch -->
+          <rect x="208" y="216" width="76" height="32" rx="4" fill="#10151c" stroke="#2c3746" stroke-width="1"/>
+          <text x="246" y="238" text-anchor="middle" fill="#eef2f6" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="0.2">Halfday</text>
+        </g>
+
+        <!-- Second Resting Dark Navy Pouch (bottom right) -->
+        <g filter="url(#softShadow)">
+          <rect x="248" y="318" width="340" height="110" rx="28" fill="url(#pouchBody)"/>
+          <path d="M252 346 H584" fill="none" stroke="#0d141d" stroke-width="6" stroke-dasharray="7 3"/>
+          <path d="M256 364 H580" fill="none" stroke="#3e5169" stroke-width="1.4" stroke-dasharray="4 4"/>
+        </g>
+
+        <!-- Sleek Black Smartphone angled upright in front -->
+        <g filter="url(#itemShadow)" transform="translate(362, 162) rotate(5)">
+          <rect x="0" y="0" width="128" height="240" rx="24" fill="url(#titaniumRim)"/>
+          <rect x="4" y="4" width="120" height="232" rx="20" fill="url(#phoneGlass)"/>
+          <!-- Dynamic Island -->
+          <rect x="44" y="13" width="40" height="10" rx="5" fill="#05070a"/>
+          <!-- Screen sheen -->
+          <path d="M12 36 L112 18 L112 86 L12 134 Z" fill="#ffffff" opacity="0.04"/>
+        </g>
+      </svg>`;
+    }
+
+    function getProductSVG(key) {
+      if (key === "stand") {
+        // Product One: Cream foldable magnetic phone stand + angled smartphone with "12:00"
+        return `
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product One foldable magnetic phone stand">
+          <defs>
+            <linearGradient id="creamBase" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3eee3"/>
+              <stop offset="100%" stop-color="#dcd5c5"/>
+            </linearGradient>
+            <linearGradient id="creamArm" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#eae4d6"/>
+              <stop offset="100%" stop-color="#d5cdbc"/>
+            </linearGradient>
+            <linearGradient id="lockScreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbc2eb"/>
+              <stop offset="48%" stop-color="#a6c1ee"/>
+              <stop offset="100%" stop-color="#2c3e91"/>
+            </linearGradient>
+            <filter id="p1Shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+              <feOffset dx="0" dy="10"/>
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.16"/>
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="400" height="400" fill="#ffffff"/>
+          <ellipse cx="196" cy="342" rx="135" ry="18" fill="#0f243e" opacity="0.06"/>
+
+          <!-- Stand Base & Foldable Arm -->
+          <g filter="url(#p1Shadow)">
+            <!-- Flat base loop -->
+            <path d="M56 322 Q56 334 74 334 H212 Q226 334 226 322 Q226 312 208 312 H76 Q56 312 56 322 Z" fill="url(#creamBase)" stroke="#cec6b5" stroke-width="1"/>
+            <!-- Upright arm -->
+            <path d="M180 318 L152 138 Q148 92 188 86 Q226 82 232 128 L244 316 Z" fill="url(#creamArm)" stroke="#cbc3b2" stroke-width="1"/>
+            <!-- Magnetic ring cutout -->
+            <circle cx="191" cy="134" r="32" fill="#e6dfd0" stroke="#cbc3b2" stroke-width="1.2"/>
+            <circle cx="191" cy="134" r="22" fill="#ffffff" stroke="#d5cdbc" stroke-width="1.2"/>
+            <!-- Subtle crease detail -->
+            <rect x="192" y="218" width="16" height="5" rx="2.5" fill="#bfb7a7"/>
+          </g>
+
+          <!-- Angled Slim Smartphone -->
+          <g transform="translate(226, 62) rotate(-14)" filter="url(#p1Shadow)">
+            <rect x="0" y="0" width="96" height="198" rx="18" fill="#c7c9cc"/>
+            <rect x="3" y="3" width="90" height="192" rx="15" fill="#181c24"/>
+            <rect x="7" y="7" width="82" height="184" rx="12" fill="url(#lockScreen)"/>
+            <!-- Dynamic island -->
+            <rect x="33" y="12" width="30" height="7" rx="3.5" fill="#11151d"/>
+            <!-- Time readout -->
+            <text x="48" y="54" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.5">12:00</text>
+            <!-- Soft abstract hill on wallpaper -->
+            <path d="M7 148 Q42 110 89 156 V191 H7 Z" fill="#1b265c" opacity="0.65"/>
+            <path d="M7 166 Q58 142 89 172 V191 H7 Z" fill="#12183a" opacity="0.75"/>
+          </g>
+        </svg>`;
+      }
+
+      // Product Two: Three stacked taupe/warm-beige structured zippered organizer cases
+      return `
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product Two stacked taupe organizer cases">
+        <defs>
+          <linearGradient id="taupeTop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c9bdb2"/>
+            <stop offset="100%" stop-color="#b5a699"/>
+          </linearGradient>
+          <linearGradient id="taupeLeft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b2a296"/>
+            <stop offset="100%" stop-color="#9b8b7f"/>
+          </linearGradient>
+          <linearGradient id="taupeRight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9e8f83"/>
+            <stop offset="100%" stop-color="#87786d"/>
+          </linearGradient>
+          <filter id="p2Shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+            <feOffset dx="0" dy="10"/>
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.16"/>
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <rect width="400" height="400" fill="#ffffff"/>
+        <ellipse cx="204" cy="340" rx="146" ry="20" fill="#0f243e" opacity="0.08"/>
+
+        <!-- Large Bottom Organizer Case -->
+        <g filter="url(#p2Shadow)">
+          <path d="M62 246 L206 206 L346 244 L206 286 Z" fill="url(#taupeTop)"/>
+          <path d="M62 246 L206 286 V344 L62 304 Z" fill="url(#taupeLeft)"/>
+          <path d="M206 286 L346 244 V302 L206 344 Z" fill="url(#taupeRight)"/>
+          <!-- Zipper line -->
+          <path d="M62 262 L206 302 L346 260" fill="none" stroke="#6f6259" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <!-- Twin silver zipper pulls -->
+          <rect x="116" y="274" width="6" height="16" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.8"/>
+          <rect x="128" y="277" width="6" height="16" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="0.8"/>
+        </g>
+
+        <!-- Medium Middle Organizer Case -->
+        <g filter="url(#p2Shadow)">
+          <path d="M98 176 L208 144 L314 172 L206 208 Z" fill="url(#taupeTop)"/>
+          <path d="M98 176 L206 208 V254 L98 222 Z" fill="url(#taupeLeft)"/>
+          <path d="M206 208 L314 172 V218 L206 254 Z" fill="url(#taupeRight)"/>
+          <!-- Zipper line -->
+          <path d="M98 190 L206 222 L314 186" fill="none" stroke="#6f6259" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <!-- Twin silver zipper pulls -->
+          <rect x="148" y="200" width="5.5" height="14" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.8"/>
+          <rect x="159" y="203" width="5.5" height="14" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="0.8"/>
+        </g>
+
+        <!-- Small Top Organizer Case -->
+        <g filter="url(#p2Shadow)">
+          <path d="M136 108 L210 86 L278 106 L206 130 Z" fill="url(#taupeTop)"/>
+          <path d="M136 108 L206 130 V172 L136 150 Z" fill="url(#taupeLeft)"/>
+          <path d="M206 130 L278 106 V148 L206 172 Z" fill="url(#taupeRight)"/>
+          <!-- Zipper line -->
+          <path d="M136 122 L206 144 L278 120" fill="none" stroke="#6f6259" stroke-width="2" stroke-dasharray="3.5 2"/>
+          <!-- Twin silver zipper pulls -->
+          <rect x="172" y="130" width="5" height="13" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.7"/>
+          <rect x="182" y="133" width="5" height="13" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="0.7"/>
+        </g>
+      </svg>`;
+    }
+
+    function renderMedia(obj, isHero = false) {
+      if (obj.imageUrl && obj.imageUrl.trim() !== "") {
+        return `<img src="${obj.imageUrl}" alt="${obj.alt || obj.name}" loading="lazy" />`;
+      }
+      return isHero ? getHeroSVG() : getProductSVG(obj.svgKey);
+    }
+
+    /* =========================================
+       State & DOM Helpers
+       ========================================= */
+    let cart = []; // [{ id, qty }]
+    let modalQty = 1;
+    let checkoutMode = false;
+    let orderPlaced = false;
+    let toastTimer = null;
+
+    const heroMediaCard = document.getElementById("heroMediaCard");
+    const productGrid = document.getElementById("productGrid");
+    const backdrop = document.getElementById("backdrop");
+    const productModal = document.getElementById("productModal");
+    const productModalBody = document.getElementById("productModalBody");
+    const aboutModal = document.getElementById("aboutModal");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBody = document.getElementById("cartBody");
+    const cartFooter = document.getElementById("cartFooter");
+    const cartBadge = document.getElementById("cartBadge");
+    const toastEl = document.getElementById("toast");
+
+    function formatPrice(amount, currency = "৳") {
+      return `${currency}${amount.toLocaleString("en-US")}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function getCartCount() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function updateCartBadge() {
+      const count = getCartCount();
+      cartBadge.textContent = count;
+      cartBadge.classList.toggle("visible", count > 0);
+    }
+
+    /* =========================================
+       Initial Render: Hero & Product Grid
+       ========================================= */
+    function initStorefront() {
+      // Hero image or inline SVG
+      heroMediaCard.innerHTML =
+        renderMedia(HERO_CONFIG, true) +
+        `<span class="hero-media-pill">${HERO_CONFIG.pillLabel}</span>`;
+
+      // Two-column product grid
+      productGrid.innerHTML = PRODUCTS.map(
+        (p) => `
+        <article class="product-card">
+          <div class="product-img-wrap" data-view="${p.id}" role="button" tabindex="0" aria-label="View ${p.name}">
+            ${renderMedia(p)}
+          </div>
+          <h3 class="product-title">${p.name}</h3>
+          <p class="product-price">${formatPrice(p.price, p.currency)}</p>
+          <button type="button" class="btn-outline-navy" data-view="${p.id}">VIEW PRODUCT</button>
+        </article>`
+      ).join("");
+    }
+
+    /* =========================================
+       Overlay Management
+       ========================================= */
+    function closeAllOverlays() {
+      backdrop.classList.remove("open");
+      productModal.classList.remove("open");
+      aboutModal.classList.remove("open");
+      cartDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openOverlay(el) {
+      closeAllOverlays();
+      backdrop.classList.add("open");
+      el.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    /* =========================================
+       Product Detail Modal
+       ========================================= */
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      modalQty = 1;
+
+      productModalBody.innerHTML = `
+        <div class="modal-img-box">${renderMedia(product)}</div>
+        <div class="modal-product-top">
+          <h3 class="modal-product-name" id="productModalTitle">${product.name}</h3>
+          <span class="modal-product-price">${formatPrice(product.price, product.currency)}</span>
+        </div>
+        <p class="modal-desc">${product.description}</p>
+        <ul class="spec-list">
+          ${product.specs.map((s) => `<li><span class="spec-dot"></span><span>${s}</span></li>`).join("")}
+        </ul>
+        <div class="modal-actions">
+          <div class="qty-stepper" aria-label="Quantity selector">
+            <button type="button" class="qty-btn" id="modalQtyMinus" aria-label="Decrease quantity">−</button>
+            <span class="qty-value" id="modalQtyVal">1</span>
+            <button type="button" class="qty-btn" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn-gold" id="addToCartBtn">ADD TO CART</button>
+        </div>
+      `;
+
+      document.getElementById("modalQtyMinus").addEventListener("click", () => {
+        if (modalQty > 1) {
+          modalQty--;
+          document.getElementById("modalQtyVal").textContent = modalQty;
+        }
+      });
+
+      document.getElementById("modalQtyPlus").addEventListener("click", () => {
+        if (modalQty < 20) {
+          modalQty++;
+          document.getElementById("modalQtyVal").textContent = modalQty;
+        }
+      });
+
+      document.getElementById("addToCartBtn").addEventListener("click", () => {
+        addToCart(product.id, modalQty);
+        closeAllOverlays();
+        showToast(`${product.name} added to bag`);
+      });
+
+      openOverlay(productModal);
+    }
+
+    /* =========================================
+       Cart Drawer & Demo Checkout
+       ========================================= */
+    function addToCart(productId, qty) {
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, qty });
+      }
+      orderPlaced = false;
+      checkoutMode = false;
+      updateCartBadge();
+    }
+
+    function changeCartQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((total, item) => {
+        const p = PRODUCTS.find((prod) => prod.id === item.id);
+        return total + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function renderCartDrawer() {
+      if (orderPlaced) {
+        cartBody.innerHTML = `
+          <div class="order-confirm">
+            <div class="order-check" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 13 4 4L19 7" />
+              </svg>
+            </div>
+            <h3>Order Placed — Demo Only</h3>
+            <p>Thank you for trying the BAZARO storefront demo. No payment or real order was processed.</p>
+            <button type="button" class="btn-outline-navy" id="continueShoppingBtn">CONTINUE SHOPPING</button>
+          </div>
+        `;
+        cartFooter.innerHTML = "";
+        document.getElementById("continueShoppingBtn").addEventListener("click", () => {
+          orderPlaced = false;
+          checkoutMode = false;
+          closeAllOverlays();
+        });
+        return;
+      }
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `
+          <div class="cart-empty">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7h12l1.2 12a2 2 0 0 1-2 2.2H6.8a2 2 0 0 1-2-2.2L6 7z" />
+              <path d="M9 7V5.5a3 3 0 0 1 6 0V7" />
+            </svg>
+            <p><strong>Your bag is empty.</strong></p>
+            <p style="font-size:0.86rem; margin-top:4px;">Explore our first collection to add essentials.</p>
+          </div>
+        `;
+        cartFooter.innerHTML = "";
+        return;
+      }
+
+      // Items list
+      const itemsHTML = cart
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          if (!p) return "";
+          return `
+          <div class="cart-item">
+            <div class="cart-thumb">${renderMedia(p)}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-top">
+                <span class="cart-item-title">${p.name}</span>
+                <button type="button" class="cart-remove" data-remove="${p.id}" aria-label="Remove ${p.name}">Remove</button>
+              </div>
+              <div class="cart-item-bottom">
+                <div class="mini-qty">
+                  <button type="button" data-dec="${p.id}" aria-label="Decrease quantity of ${p.name}">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-inc="${p.id}" aria-label="Increase quantity of ${p.name}">+</button>
+                </div>
+                <span class="cart-item-price">${formatPrice(p.price * item.qty, p.currency)}</span>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      const checkoutHTML = checkoutMode
+        ? `
+        <form class="checkout-form" id="demoCheckoutForm" novalidate>
+          <div>
+            <label class="form-label" for="custName">Full Name</label>
+            <input class="form-input" id="custName" type="text" placeholder="e.g. Rafiq Ahmed" required />
+          </div>
+          <div>
+            <label class="form-label" for="custPhone">Phone Number</label>
+            <input class="form-input" id="custPhone" type="tel" placeholder="e.g. 017XXXXXXXX" required />
+          </div>
+          <div>
+            <label class="form-label" for="custAddress">Delivery Address</label>
+            <textarea class="form-input" id="custAddress" rows="2" placeholder="House, road, area, city" required></textarea>
+          </div>
+          <div class="form-error" id="checkoutError" role="alert"></div>
+          <button type="submit" class="btn-gold">CONFIRM DEMO ORDER</button>
+        </form>`
+        : "";
+
+      cartBody.innerHTML = itemsHTML + checkoutHTML;
+
+      const subtotal = getCartSubtotal();
+      cartFooter.innerHTML = `
+        <div class="subtotal-row">
+          <span class="subtotal-label">Subtotal</span>
+          <span class="subtotal-amount">${formatPrice(subtotal)}</span>
+        </div>
+        ${
+          checkoutMode
+            ? `<button type="button" class="btn-outline-navy" id="backToCartBtn">BACK TO BAG</button>`
+            : `<button type="button" class="btn-gold" style="width:100%;" id="proceedCheckoutBtn">CHECKOUT (DEMO)</button>`
+        }
+      `;
+
+      // Wire item controls
+      cartBody.querySelectorAll("[data-dec]").forEach((btn) =>
+        btn.addEventListener("click", () => changeCartQty(btn.dataset.dec, -1))
+      );
+      cartBody.querySelectorAll("[data-inc]").forEach((btn) =>
+        btn.addEventListener("click", () => changeCartQty(btn.dataset.inc, 1))
+      );
+      cartBody.querySelectorAll("[data-remove]").forEach((btn) =>
+        btn.addEventListener("click", () => removeFromCart(btn.dataset.remove))
+      );
+
+      if (checkoutMode) {
+        document.getElementById("backToCartBtn").addEventListener("click", () => {
+          checkoutMode = false;
+          renderCartDrawer();
+        });
+        document.getElementById("demoCheckoutForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("custName").value.trim();
+          const phone = document.getElementById("custPhone").value.trim();
+          const address = document.getElementById("custAddress").value.trim();
+          const errorEl = document.getElementById("checkoutError");
+
+          if (!name || !phone || !address) {
+            errorEl.textContent = "Please fill in your name, phone number, and delivery address.";
+            return;
+          }
+
+          cart = [];
+          updateCartBadge();
+          checkoutMode = false;
+          orderPlaced = true;
+          renderCartDrawer();
+          showToast("Demo order placed!");
+        });
+      } else {
+        document.getElementById("proceedCheckoutBtn").addEventListener("click", () => {
+          checkoutMode = true;
+          renderCartDrawer();
+        });
+      }
+    }
+
+    /* =========================================
+       Event Listeners
+       ========================================= */
+    productGrid.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-view]");
+      if (target) openProductModal(target.dataset.view);
+    });
+
+    productGrid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const target = e.target.closest("[data-view]");
+        if (target) {
+          e.preventDefault();
+          openProductModal(target.dataset.view);
+        }
+      }
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      checkoutMode = false;
+      renderCartDrawer();
+      openOverlay(cartDrawer);
+    });
+
+    document.getElementById("openAboutBtn").addEventListener("click", () => {
+      openOverlay(aboutModal);
+    });
+
+    backdrop.addEventListener("click", closeAllOverlays);
+
+    document.querySelectorAll("[data-close]").forEach((btn) =>
+      btn.addEventListener("click", closeAllOverlays)
+    );
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllOverlays();
+    });
+
+    // Boot
+    initStorefront();
+    updateCartBadge();
+  </script>
+</body>
+</html>
